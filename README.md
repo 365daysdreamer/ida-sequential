@@ -33,7 +33,7 @@ from pathlib import Path
 }
 ```
 
-MCP 未连接、`py_eval` 不可用或推导路径不存在时，向用户索取 `<PYTHON_EXE>`。路径确认一次后用于后续命令：
+MCP 未连接、`py_eval` 不可用或推导路径不存在时，自动在 IDA 目录内寻找 `<PYTHON_EXE>`，寻找未果则向用户索取路径。路径确认一次后用于后续命令：
 
 ```powershell
 $Python = "<PYTHON_EXE>"
@@ -70,7 +70,7 @@ $Timeout = <seconds> # default=180
 - 可选参数：
   - `--mcp-url $McpUrl`
 
-`open`：当 MCP 端口空闲时，打开一个样本。
+`open`：当 MCP 不可用或 MCP 端口空闲时，打开一个样本。
 - 必填参数：
   - `"<PATH/TO/SAMPLE>"`
   - `--ida $Ida`
@@ -106,6 +106,7 @@ $Timeout = <seconds> # default=180
 
 ### 执行周期
 
+0. 使用 `open` 命令启动 IDA。
 1. 完成当前文件分析，若有相关分析技能则自动调用。
 2. 运行 `status`，核对 PID、输入路径、IDB 和 `auto_analysis_ready`。
 3. 运行 `next`。脚本调用 `idb_save`，正常关闭 IDA，等待旧 PID 退出、端口释放且 IDB 非空。

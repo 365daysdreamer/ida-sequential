@@ -19,7 +19,7 @@ from pathlib import Path
 }
 ```
 
-If MCP or `py_eval` is unavailable, or the derived file is missing or unusable, request `<PYTHON_EXE>` from the user.
+If MCP or `py_eval` is unavailable, or the derived file is missing or unusable, search `<PYTHON_EXE>` in IDA's location. Then, if `<PYTHON_EXE>` is still missing, request it from the user.
 
 Verify the Python environment provided above:
 
@@ -56,7 +56,7 @@ $Timeout = <seconds> # default=180
 - Optional argument:
   - `--mcp-url $McpUrl`
 
-`open`: Open a sample when the MCP port is free.
+`open`: Open a sample when the MCP is unavailable or when the MCP port is free.
 - Required argument:
   - `"<PATH/TO/SAMPLE>"`
   - `--ida $Ida`
@@ -95,7 +95,7 @@ $Timeout = <seconds> # default=180
 Handle one file at a time with one IDA GUI process and one MCP listener:
 
 ```text
-Open the first file when the MCP port is free -> Analyze the file using relevant skills if exist -> Save and close the current IDA, then switch and verify the next session
+Open the first file when the MCP is unavailable -> Analyze the file using relevant skills if exist -> Save and close the current IDA, then switch and verify the next session
 
 Or
 

@@ -90,21 +90,23 @@ $Timeout = <seconds> # default=180
 & $Python ida_sequential.py next "<PATH/TO/NEXT_SAMPLE>" --expect-current "<PATH/TO/CURRENT_SAMPLE>"
 ```
 
+## First Startup
+
+Use `open` command for first startup, and must ignore any verification and stop conditions before this execution.
+
 ## Execution cycle
 
 Handle one file at a time with one IDA GUI process and one MCP listener:
 
 ```text
-Open the first file when the MCP is unavailable -> Analyze the file using relevant skills if exist -> Save and close the current IDA, then switch and verify the next session
-
-Or
-
 Analyze the current file using relevant skills if exist -> Save and close the current IDA, then switch and verify the next session
 ```
 
 The switch saves the current IDB, closes the GUI normally, waits for the old PID and port to clear, launches the next file, and checks its PID and identity.
 
 ## Verify
+
+Must not verify before an `open` or `next` command.
 
 Require exit code `0`. Confirm from `status`:
 - `server_health.status` is `ok`

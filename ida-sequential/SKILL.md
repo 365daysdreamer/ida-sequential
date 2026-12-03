@@ -90,7 +90,7 @@ $Timeout = <seconds> # default=180
 & $Python ida_sequential.py next "<PATH/TO/NEXT_SAMPLE>" --expect-current "<PATH/TO/CURRENT_SAMPLE>"
 ```
 
-## If MCP is unavailable
+## If MCP is unavailable or if the MCP port is free
 
 Use `open` command for startup, and must ignore any verification and stop conditions before this execution.
 
@@ -106,7 +106,7 @@ The switch saves the current IDB, closes the GUI normally, waits for the old PID
 
 ## Verify
 
-If MCP is unavailable, must not use `status`.
+If MCP is unavailable or if the MCP port is free, must not use `status`.
 
 Require exit code `0`. Confirm from `status`:
 - `server_health.status` is `ok`
@@ -116,7 +116,7 @@ Require exit code `0`. Confirm from `status`:
 
 ## Stop conditions
 
-If MCP is unavailable, must not stop before an `open` command.
+If MCP is unavailable or if the MCP port is free, must not stop before an `open` command.
 
 Stop the current turn for a nonzero exit, identity mismatch, save failure, unresolved save dialog, port conflict, abnormal close, or failed startup verification.
 

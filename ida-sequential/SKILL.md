@@ -1,6 +1,6 @@
 ---
 name: ida-sequential
-description: Switch files serially in one local IDA Pro 8.3 GUI session through ida-pro-mcp by saving, closing, reopening, and validating each expected file before analysis continues.
+description: Switch files serially in one local IDA Pro 8.3 GUI session through `ida-pro-mcp` by saving, closing, reopening, and validating each expected file before analysis continues.
 ---
 
 # IDA Sequential
@@ -34,6 +34,10 @@ If dependency is missing, request approval from the user and run:
 ```powershell
 & $Python -m pip install pywinauto
 ```
+
+## Privilege
+
+`open` and `next` commands need permission to execute outside the sandbox with the current Windows user's standard privileges.
 
 ## Variables
 

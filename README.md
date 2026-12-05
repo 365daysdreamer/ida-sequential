@@ -49,6 +49,10 @@ Test-Path -LiteralPath $Python -PathType Leaf
 
 ## 使用方法
 
+### 权限
+
+`open` 和 `next` 命令需要沙箱外部权限，否则有概率无法启动 IDA。
+
 ### 变量
 
 ```powershell

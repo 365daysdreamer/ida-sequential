@@ -35,6 +35,10 @@ If dependency is missing, request approval from the user and run:
 & $Python -m pip install pywinauto
 ```
 
+## Privilege
+
+This skill needs permission to execute outside the sandbox with the current Windows user's standard privileges.
+
 ## Variables
 
 ```powershell

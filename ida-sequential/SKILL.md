@@ -122,6 +122,6 @@ Require exit code `0`. Confirm from `status`:
 
 If MCP is unavailable or if the MCP port is free, must not stop before an `open` command.
 
-Stop the current turn for a nonzero exit, identity mismatch, save failure, unresolved save dialog, port conflict, abnormal close, or failed startup verification.
+Stop the current turn for save failure, unresolved save dialog, port conflict, abnormal close, or failed startup verification.
 
-On failure, keep the IDA process, IDB, and error output for inspection. Retry only after `status` and the visible window confirm a safe state.
+On failure, keep the IDA process, IDB, and error output for inspection.

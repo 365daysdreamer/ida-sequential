@@ -111,7 +111,7 @@ $Timeout = <seconds> # default=180
 ### 执行周期
 
 0. 无视验证和停止条件，直接使用 `open` 命令启动 IDA。
-1. 完成当前文件分析，若有相关分析技能则自动调用。
+1. 完成当前文件分析，若有相关分析工具或技能则自动调用。
 2. 运行 `status`，核对 PID、输入路径、IDB 和 `auto_analysis_ready`。
 3. 运行 `next`。脚本调用 `idb_save`，正常关闭 IDA，等待旧 PID 退出、端口释放且 IDB 非空。
 4. 脚本启动下一文件，核对新 PID、输入路径、IDB 和 `auto_analysis_ready`。
